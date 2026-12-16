@@ -13,6 +13,20 @@
 <style>
 body{margin:0}
 a{color:#D4A94A}a:hover{color:#EBCB7C}
+.az-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.az-track::-webkit-scrollbar{display:none}
+.az-card{flex:0 0 calc((100% - 20px)/2)}
+.az-nav{width:44px;height:44px;border:1px solid #5C7CA6;border-radius:50%;background:transparent;color:#F2EFE8;font-size:18px;line-height:1;cursor:pointer}
+.az-nav:hover{border-color:#D4A94A;color:#D4A94A}
+.az-dots{display:flex;gap:8px;justify-content:center}
+.az-dots span{width:8px;height:8px;border-radius:50%;background:#5C7CA6}
+.az-dots span.on{background:#D4A94A}
+.az-cloud{overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.az-row{display:flex;align-items:baseline;width:max-content;white-space:nowrap;animation:azdrift 80s linear infinite}
+.az-cloud:hover .az-row,.az-cloud.paused .az-row{animation-play-state:paused}
+@keyframes azdrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:720px){.az-card{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.az-track{scroll-behavior:auto}.az-row{animation:none;width:auto;white-space:normal;flex-wrap:wrap;row-gap:10px;padding:0 6%}.az-dup{display:none}}
 html{background:#0E1A2B}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #D4A94A;outline-offset:2px}
 </style>
